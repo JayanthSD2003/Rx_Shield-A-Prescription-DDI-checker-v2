@@ -26,3 +26,25 @@ def play_welcome_message(username):
 
     # Run in a separate thread to avoid blocking UI
     threading.Thread(target=_generate_and_play).start()
+
+def speak_text(text):
+    def _generate_and_play():
+        try:
+            import time
+            timestamp = int(time.time() * 1000)
+            filename = f"tts_{timestamp}.mp3"
+            
+            tts = gTTS(text=text, lang='en')
+            tts.save(filename)
+            
+            sound = SoundLoader.load(filename)
+            if sound:
+                sound.play()
+                # Schedule cleanup after playing? 
+                # On Windows, we can't easily delete while playing.
+                # We could run a cleanup task on startup or periodic.
+                # For now, let's leave them or try to delete old ones.
+        except Exception as e:
+            print(f"TTS Error: {e}")
+
+    threading.Thread(target=_generate_and_play).start()

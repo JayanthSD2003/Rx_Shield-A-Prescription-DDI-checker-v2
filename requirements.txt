@@ -7,3 +7,5 @@ playsound
 reportlab
 python-docx
 pyinstaller
+requests
+kivy-garden.mapview

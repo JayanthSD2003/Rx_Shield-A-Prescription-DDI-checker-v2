@@ -40,3 +40,94 @@ def create_word(text, image_path, output_path):
     except Exception as e:
         print(f"Error creating Word doc: {e}")
         return False, f"Failed to save Word doc: {e}"
+
+def create_pdf(text, image_path, output_path):
+    """
+    Creates a professionally formatted PDF report using ReportLab.
+    Parses the text to identify headers and content.
+    """
+    try:
+        from reportlab.lib import colors
+        from reportlab.lib.pagesizes import letter
+        from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image as RLImage, Table, TableStyle
+        from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+        
+        doc = SimpleDocTemplate(output_path, pagesize=letter)
+        story = []
+        styles = getSampleStyleSheet()
+        
+        # Custom Styles
+        title_style = ParagraphStyle(
+            'CustomTitle',
+            parent=styles['Heading1'],
+            fontSize=24,
+            textColor=colors.teal,
+            spaceAfter=20,
+            alignment=1 # Center
+        )
+        
+        header_style = ParagraphStyle(
+            'CustomHeader',
+            parent=styles['Heading2'],
+            fontSize=16,
+            textColor=colors.darkblue,
+            spaceBefore=15,
+            spaceAfter=10,
+            borderPadding=5,
+            borderColor=colors.lightgrey,
+            borderWidth=0,
+            backColor=colors.whitesmoke
+        )
+        
+        body_style = styles['BodyText']
+        body_style.fontSize = 11
+        body_style.spaceAfter = 8
+
+        # Application Title
+        story.append(Paragraph("RxShield Analysis Report", title_style))
+        story.append(Spacer(1, 10))
+        
+        # Image
+        if image_path and os.path.exists(image_path):
+            try:
+                # Resize image to fit page width (approx 6 inches = 400 pts safe)
+                img = RLImage(image_path, width=400, height=300, kind='proportional')
+                story.append(img)
+                story.append(Spacer(1, 20))
+            except Exception as e:
+                story.append(Paragraph(f"[Image could not be loaded: {e}]", styles['Italic']))
+
+        # Parse Text Content
+        lines = text.split('\n')
+        
+        for line in lines:
+            line = line.strip()
+            if not line:
+                continue
+                
+            # Headers detection (--- Header ---)
+            if line.startswith('---') and line.endswith('---'):
+                clean_header = line.replace('-', '').strip()
+                story.append(Spacer(1, 10))
+                story.append(Paragraph(clean_header, header_style))
+                story.append(Spacer(1, 5))
+            
+            # Sub-headers detection (e.g., "Patient Details:")
+            elif line.endswith(':') and len(line) < 40:
+                story.append(Paragraph(f"<b>{line}</b>", body_style))
+                
+            # List items
+            elif line.startswith('- '):
+                # Use bullet point styling or simple indentation
+                story.append(Paragraph(f"• {line[2:]}", ParagraphStyle('Bullet', parent=body_style, leftIndent=20)))
+                
+            # Standard text
+            else:
+                story.append(Paragraph(line, body_style))
+
+        # Build PDF
+        doc.build(story)
+        return True
+    except Exception as e:
+        print(f"Error creating PDF: {e}")
+        return False
