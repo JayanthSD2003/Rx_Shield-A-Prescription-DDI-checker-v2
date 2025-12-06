@@ -1,75 +1,70 @@
-# RxShield: AI-Powered Prescription Safety & DDI Checker
+# RxShield v2: Enhanced Prescription Safety & DDI Checker
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white)
 ![Kivy](https://img.shields.io/badge/Kivy-2.3.0-orange?style=for-the-badge&logo=kivy&logoColor=white)
 ![Gemini AI](https://img.shields.io/badge/AI-Gemini%202.0%20Flash-8E75B2?style=for-the-badge&logo=google&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Prototype-yellow?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-v2%20Enhanced-brightgreen?style=for-the-badge)
 
-**RxShield** is a desktop application designed to enhance medication safety by digitizing prescriptions and analyzing them for potential Drug-Drug Interactions (DDIs). Built with **Python** and **Kivy**, it leverages Google's **Gemini 2.0 Flash** model to interpret handwritten prescriptions (OCR) and provide detailed, context-aware safety analyses based on patient demographics.
+**RxShield v2** is an advanced, AI-powered desktop application designed to digitize handwritten prescriptions and provide critical safety checks. Building upon the foundation of v1, this extended version integrates **Pharmacy Location Services**, enhanced **User Management**, and smarter **Patient-Aware Analysis** powered by Google's **Gemini 2.0 Flash** model.
 
-## 🚀 Features
+## 🌟 What's New in v2 (Extended Version)
 
-*   **AI-Powered OCR**: accurately extracts medication names and dosages from images of handwritten prescriptions using Google Gemini Vision.
-*   **Intelligent Safety Analysis**: Checks for Drug-Drug Interactions (DDIs), side effects, and contraindications.
-*   **Patient Context Awareness**: Considers patient details (Age, Gender, Weight, Body Type) to warn about dosage suitability.
-*   **Text-to-Speech (TTS)**: auditory feedback of analysis results and disclaimers for better accessibility.
-*   **Role-Based Access**:
-    *   **User**: Scan prescriptions, view history, manage profile.
-    *   **Doctor**: (Planned capabilities) Manage patient records.
-    *   **Admin/RootAdmin**: User management, approval workflows, and system logs.
-*   **Report Generation**: Export detailed analysis reports to **PDF**, **Word**, or **Markdown**.
-*   **History Tracking**: Securely stores past analyses with images for future reference.
-*   **Pharmacy Locator**: Interactive map to find nearby pharmacies (using OpenStreetMap).
+RxShield v2 introduces major upgrades over the original prototype:
+
+1.  **📍 Pharmacy Locator**: A fully interactive map (via OpenStreetMap) that helps patients find the nearest pharmacies instantly.
+2.  **🧠 Smarter AI Analysis**: Upgraded prompts now consider comprehensive patient details (Age, Gender, Weight, Body Type) to flag dosage contraindications specific to the individual, not just generic DDI.
+3.  **👥 Role-Based Dashboard**: Distinct workflows for **Users** (Scan & Locate) and **Admins** (User Approval & System Logs).
+4.  **📊 Enhanced History**: Visual history of all scans with one-click export to PDF/Word.
+
+---
+
+## 🚀 Key Features
+
+*   **AI-Powered OCR**: Instantly converts handwritten prescriptions into digital text with high accuracy.
+*   **Drug-Drug Interaction (DDI) Checker**: Detects dangerous interactions between prescribed meds.
+*   **Patient Safety Checks**:  Warns if the dosage is too high for the patient's weight or age.
+*   **Text-to-Speech (TTS)**: Reads out analysis results and safety warnings for accessibility.
+*   **Secure Authentication**: Robust login system with `bcrypt` encryption and admin approval workflows.
+*   **Report Generation**: Export professional safety reports in **PDF**, **Word**, or **Markdown**.
 
 ## 🛠️ Tech Stack
 
-*   **Core**: Python
-*   **UI Framework**: Kivy (Touch-friendly NUI)
-*   **AI Model**: Google Gemini 2.0 Flash (via `google-generativeai`)
-*   **Database**: SQLite (local storage)
-*   **Authentication**: bcrypt (secure password hashing)
-*   **Utilities**:
-    *   `gTTS` & `playsound`: Text-to-Speech
-    *   `reportlab`: PDF Generation
-    *   `python-docx`: Word Document Generation
-    *   `kivy-garden.mapview`: Map rendering
+*   **Core**: Python 3.10+
+*   **UI Framework**: Kivy (Natural User Interface)
+*   **AI Model**: Google Gemini 2.0 Flash
+*   **Database**: SQLite
+*   **Mapping**: `kivy-garden.mapview` (OpenStreetMap)
+*   **Utilities**: `gTTS` (Audio), `reportlab` (PDF), `requests` (Geo-location)
 
 ## 📂 Project Structure
 
 ```text
 Rx_Shield_PyApp_v2/
-├── core/                   # Core business logic
-│   ├── auth_manager.py     # Authentication checks
-│   ├── database.py         # DB operations (SQLite)
-│   ├── gemini_client.py    # AI integration (OCR & DDI)
-│   ├── exporter.py         # Report generation (PDF/Docx/MD)
-│   └── tts_manager.py      # Text-to-Speech handling
-├── ui/                     # User Interface
-│   ├── screens.py          # Kivy Screen definitions and logic
-│   └── rx_shield.kv        # Kivy Layout file (Styles & Structure)
-├── reports/                # Generated reports output directory
-├── main.py                 # Application entry point
-├── seed_data.py            # Database initialization script
-├── requirements.txt        # Project dependencies
-└── .env                    # Environment variables (API Key)
+├── core/                   # Backend Logic
+│   ├── gemini_client.py    # AI Analysis
+│   ├── database.py         # SQLite interactions
+│   └── ...
+├── ui/                     # Frontend
+│   ├── screens.py          # Application Screens (Dashboard, Locator, History)
+│   └── rx_shield.kv        # UI Layout
+├── main.py                 # Entry Point
+├── seed_data.py            # Database Seeder
+└── requirements.txt        # Dependencies
 ```
 
 ## 📦 Installation
 
-1.  **Clone the repository**
+1.  **Clone the v2 repository**
     ```bash
-    git clone https://github.com/JayanthSD2003/Rx_Shield-A-Prescription-DDI-checker-v1.git
-    cd Rx_Shield-A-Prescription-DDI-checker-v1
+    git clone https://github.com/JayanthSD2003/Rx_Shield-A-Prescription-DDI-checker-v2.git
+    cd Rx_Shield-A-Prescription-DDI-checker-v2
     ```
 
 2.  **Create a Virtual Environment**
     ```bash
     python -m venv venv
-    # Windows
     .\venv\Scripts\activate
-    # Mac/Linux
-    source venv/bin/activate
     ```
 
 3.  **Install Dependencies**
@@ -77,14 +72,13 @@ Rx_Shield_PyApp_v2/
     pip install -r requirements.txt
     ```
 
-4.  **Configure Environment Variables**
-    Create a `.env` file in the root directory and add your Google Gemini API key:
+4.  **Configure API Key**
+    Create a `.env` file and add your Google Gemini API key:
     ```env
     GEMINI_API_KEY=your_api_key_here
     ```
 
 5.  **Initialize Database**
-    Run the seed script to create the database and default users:
     ```bash
     python seed_data.py
     ```
@@ -96,39 +90,26 @@ Run the application:
 python main.py
 ```
 
-### 🔐 Demo Credentials (Prototype)
-The system comes pre-seeded with the following accounts for testing:
+### 🔐 Demo Credentials
+The `seed_data.py` script creates these default accounts for testing `v2` features:
 
-| Role | Username | Password | Notes |
+| Role | Username | Password | Access |
 | :--- | :--- | :--- | :--- |
-| **Root Admin** | `root` | `root123` | Full system access |
-| **Admin** | `admin1` | `admin1` | User management |
-| **Doctor** | `doc1` | `doc1` | Approved doctor account |
-| **User** | `user1` | `user123` | *(Example pattern)* |
-
-> **⚠️ Security Note**: These credentials are for **development and demonstration purposes only**. Do not use them in a production environment.
-
-### Workflow
-1.  **Login**: Use one of the credentials above or register a new account.
-2.  **Dashboard**:
-    *   **Upload**: Select an image of a prescription.
-    *   **Patient Details**: Fill in age, weight, etc., for accurate analysis.
-    *   **Analyze**: The AI will extract text and perform safety checks.
-3.  **Results**: Review the findings, listen to the summary, or export the report.
+| **Root Admin** | `root` | `root123` | Full System Control |
+| **Admin** | `admin1` | `admin1` | User Management |
+| **Doctor** | `doc1` | `doc1` | Patient Management |
+| **User** | `user1` | `user123` | Scanning & Locator |
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1.  Fork the project
-2.  Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3.  Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4.  Push to the branch (`git push origin feature/AmazingFeature`)
-5.  Open a Pull Request
+Contributions to v2 are welcome!
+1. Fork the repo.
+2. Create your feature branch.
+3. Submit a Pull Request.
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT License.
 
 ---
 *Developed by Jayanth SD*
